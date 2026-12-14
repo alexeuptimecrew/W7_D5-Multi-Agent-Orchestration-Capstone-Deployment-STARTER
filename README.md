@@ -7,17 +7,17 @@ topic's payoff shows a **placeholder** result until you fill in its `TODO`.
 
 ## Run it — one topic at a time
 
-Python is pinned to **3.12** by `.devcontainer/devcontainer.json`.
+Requires Python **3.11+** and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
-pip install -r requirements.txt
-python run_demo.py            # shows only the topics in ENABLED_TOPICS (starts at [1])
-python run_demo.py 3          # run a single topic's payoff
-pytest -q                     # graded checks — each is skipped until you implement it
+uv sync                          # create .venv and install deps (incl. pytest) from uv.lock
+uv run run_demo.py               # shows only the topics in ENABLED_TOPICS (starts at [1])
+uv run run_demo.py 3             # run a single topic's payoff
+uv run pytest -q                 # graded checks — each is skipped until you implement it
 ```
 
 **Add topics one at a time.** Implement a topic's `TODO`, then either add its number to
-`ENABLED_TOPICS` at the top of `run_demo.py` or run `python run_demo.py <n>`, and watch
+`ENABLED_TOPICS` at the top of `run_demo.py` or run `uv run run_demo.py <n>`, and watch
 that payoff switch from a placeholder to the real output. Remove the matching
 `pytestmark = pytest.mark.skip(...)` line to grade it.
 
